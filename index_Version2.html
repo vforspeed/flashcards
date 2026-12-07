@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Deck — Grade 6</title>
+  <style>
+    :root {
+      --navy: #14365d;
+      --blue: #2563eb;
+      --sky: #eaf3ff;
+      --pale: #f5f9ff;
+      --ink: #19324f;
+      --muted: #64748b;
+      --white: #fff;
+      --green: #16835d;
+      --red: #c24148;
+      --border: #d9e7f7;
+      --shadow: 0 16px 40px rgba(27, 74, 128, .1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--pale);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button, select, input { font: inherit; }
+
+    header {
+      background: linear-gradient(120deg, #12345a, #2563eb);
+      color: white;
+      padding: 22px max(5vw, 20px);
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .brand span { color: #b9dcff; }
+
+    .grade-pill {
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.12);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: .9rem;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 36px auto;
+      padding: 0 20px 70px;
+    }
+
+    .intro { margin-bottom: 24px; }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin: 0 0 8px;
+      letter-spacing: -.04em;
+    }
+
+    .intro p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 285px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel, .side-card, .flashcard {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel { padding: 22px; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      background: #fbfdff;
+      color: var(--ink);
+      border-radius: 12px;
+      outline-color: var(--blue);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn, .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .mode-btn {
+      background: #eef5ff;
+      color: #31577f;
+    }
+
+    .mode-btn.active {
+      color: white;
+      background: var(--blue);
+    }
+
+    .btn:hover, .mode-btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-light {
+      background: #eaf3ff;
+      color: var(--navy);
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .flashcard {
+      min-height: 300px;
+      padding: clamp(22px, 5vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #d2e4ff;
+      background: linear-gradient(145deg, #fff, #f3f8ff);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e5f0ff;
+      color: #2456a1;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: .8rem;
+      font-weight: 750;
+    }
+
+    .question {
+      font-size: clamp(1.45rem, 3.4vw, 2.15rem);
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      margin: 28px 0;
+    }
+
+    .answer-area { min-height: 66px; }
+
+    .answer-text {
+      font-size: 1.12rem;
+      font-weight: 750;
+      color: var(--green);
+    }
+
+    .explanation {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-top: 6px;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      outline-color: var(--blue);
+    }
+
+    .feedback {
+      font-weight: 700;
+      min-height: 24px;
+      margin-top: 8px;
+    }
+
+    .feedback.good { color: var(--green); }
+    .feedback.try { color: var(--red); }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    aside {
+      display: grid;
+      gap: 14px;
+    }
+
+    .side-card { padding: 20px; }
+
+    .side-card h2 {
+      font-size: 1rem;
+      margin: 0 0 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      background: #f2f7ff;
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .topic-chip {
+      color: #31577f;
+      background: #eff6ff;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: .78rem;
+    }
+
+    .chat-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 4;
+      border: 0;
+      border-radius: 999px;
+      background: var(--navy);
+      color: white;
+      padding: 15px 19px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(20,54,93,.25);
+      cursor: pointer;
+    }
+
+    .chat {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 84px;
+      z-index: 5;
+      width: min(360px, calc(100vw - 32px));
+      height: 440px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 55px rgba(17, 47, 81, .22);
+      overflow: hidden;
+    }
+
+    .chat.open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-head {
+      background: var(--navy);
+      color: white;
+      padding: 15px 17px;
+      font-weight: 800;
+    }
+
+    .chat-head small {
+      display: block;
+      font-weight: 400;
+      opacity: .8;
+      margin-top: 3px;
+    }
+
+    .messages {
+      padding: 14px;
+      overflow-y: auto;
+      flex: 1;
+      background: #f8fbff;
+    }
+
+    .message {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 9px;
+      font-size: .9rem;
+      line-height: 1.4;
+    }
+
+    .message.bot { background: #e8f1ff; }
+
+    .message.user {
+      background: var(--blue);
+      color: white;
+      margin-left: auto;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .chat-form button {
+      border: 0;
+      border-radius: 10px;
+      background: var(--blue);
+      color: white;
+      padding: 0 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      main { margin-top: 24px; }
+      .controls { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+      .flashcard { min-height: 330px; padding: 22px; }
+      aside { grid-template-columns: 1fr; }
+      .card-actions {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">Math<span>Deck</span></div>
+      <div class="grade-pill">Grade 6 practice</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Small steps. Big math wins.</h1>
+      <p>Practice a topic, pick your challenge, and ask for help whenever you need it.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-label="Flashcard practice">
+        <div class="controls">
+          <div>
+            <label for="topic">Topic</label>
+            <select id="topic">
+              <option value="All topics">All topics</option>
+              <option>Number sense</option>
+              <option>Fractions</option>
+              <option>Decimals</option>
+              <option>Ratios & rates</option>
+              <option>Percentages</option>
+              <option>Expressions & equations</option>
+              <option>Geometry & measurement</option>
+              <option>Statistics & probability</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="count">Quiz length</label>
+            <select id="count">
+              <option value="5">5 questions</option>
+              <option value="10" selected>10 questions</option>
+              <option value="all">All available</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Practice mode">
+          <button class="mode-btn active" data-mode="flashcard">Flashcards</button>
+          <button class="mode-btn" data-mode="quiz">Quiz</button>
+        </div>
+
+        <article class="flashcard">
+          <div>
+            <div class="card-meta">
+              <span class="tag" id="cardTopic">Fractions</span>
+              <span id="cardDifficulty">Medium</span>
+            </div>
+            <div class="question" id="question"></div>
+            <div class="answer-area" id="answerArea"></div>
+          </div>
+
+          <div class="card-actions">
+            <div class="action-group">
+              <button class="btn btn-light" id="hintBtn">Show hint</button>
+              <button class="btn btn-primary" id="revealBtn">Reveal answer</button>
+              <button class="btn btn-primary" id="checkBtn" hidden>Check answer</button>
+              <button class="btn btn-light" id="nextBtn">Next card →</button>
+            </div>
+            <div class="progress" id="progress"></div>
+          </div>
+        </article>
+      </section>
+
+      <aside>
+        <section class="side-card">
+          <h2>Your practice</h2>
+          <div class="stats">
+            <div class="stat">
+              <strong id="score">0</strong>
+              <span>correct</span>
+            </div>
+            <div class="stat">
+              <strong id="attempts">0</strong>
+              <span>answered</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-card">
+          <h2>Grade 6 topics</h2>
+          <div class="topic-list">
+            <span class="topic-chip">Number sense</span>
+            <span class="topic-chip">Fractions</span>
+            <span class="topic-chip">Decimals</span>
+            <span class="topic-chip">Ratios &amp; rates</span>
+            <span class="topic-chip">Percentages</span>
+            <span class="topic-chip">Expressions</span>
+            <span class="topic-chip">Geometry</span>
+            <span class="topic-chip">Statistics</span>
+            <span class="topic-chip">Probability</span>
+          </div>
+        </section>
+
+        <section class="side-card">
+          <h2>Quick tip</h2>
+          <p style="color:var(--muted);line-height:1.55;margin:0">
+            Stuck? Try the hint first, then ask Math Buddy to explain a topic.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <button class="chat-toggle" id="chatToggle" aria-expanded="false">
+    💬 Math Buddy
+  </button>
+
+  <section class="chat" id="chat" aria-label="Math Buddy chatbot">
+    <div class="chat-head">
+      Math Buddy
+      <small>Ask a Grade 6 math question</small>
+    </div>
+    <div class="messages" id="messages">
+      <div class="message bot">
+        Hi! Ask me about fractions, decimals, ratios, geometry, or the card you're working on.
+      </div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" placeholder="Type a math question…" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script>
+    const cards = [
+      {
+        topic: "Number sense",
+        difficulty: "Easy",
+        q: "What is the value of the 7 in 47,302?",
+        a: "7,000",
+        hint: "The 7 is in the thousands place.",
+        explain: "In 47,302, the 7 represents 7 thousands, or 7,000."
+      },
+      {
+        topic: "Number sense",
+        difficulty: "Medium",
+        q: "Evaluate: 36 ÷ 4 + 5 × 2.",
+        a: "19",
+        hint: "Do multiplication and division before addition.",
+        explain: "36 ÷ 4 = 9 and 5 × 2 = 10. Then 9 + 10 = 19."
+      },
+      {
+        topic: "Number sense",
+        difficulty: "Hard",
+        q: "Find the greatest common factor of 36 and 48.",
+        a: "12",
+        hint: "List the factors shared by both numbers.",
+        explain: "The greatest number that divides both 36 and 48 is 12."
+      },
+      {
+        topic: "Fractions",
+        difficulty: "Easy",
+        q: "Simplify the fraction 6/8.",
+        a: "3/4",
+        hint: "Divide the numerator and denominator by their greatest common factor.",
+        explain: "Both 6 and 8 divide by 2, so 6/8 = 3/4."
+      },
+      {
+        topic: "Fractions",
+        difficulty: "Medium",
+        q: "What is 2/3 + 1/6?",
+        a: "5/6",
+        hint: "Rewrite 2/3 with a denominator of 6.",
+        explain: "2/3 = 4/6, and 4/6 + 1/6 = 5/6."
+      },
+      {
+        topic: "Fractions",
+        difficulty: "Hard",
+        q: "A recipe uses 3/4 cup of milk. How much milk for half a recipe?",
+        a: "3/8 cup",
+        hint: "Multiply 3/4 by 1/2.",
+        explain: "1/2 × 3/4 = 3/8 cup."
+      },
+      {
+        topic: "Decimals",
+        difficulty: "Easy",
+        q: "What is 4.7 + 2.35?",
+        a: "7.05",
+        hint: "Line up the decimal points.",
+        explain: "4.70 + 2.35 = 7.05."
+      },
+      {
+        topic: "Decimals",
+        difficulty: "Medium",
+        q: "What is 3.6 × 0.4?",
+        a: "1.44",
+        hint: "Multiply 36 × 4, then place two decimal digits.",
+        explain: "36 × 4 = 144. There are two decimal places total, so the answer is 1.44."
+      },
+      {
+        topic: "Decimals",
+        difficulty: "Hard",
+        q: "A 2.4 kg bag is split into 6 equal portions. How many kg per portion?",
+        a: "0.4 kg",
+        hint: "Calculate 2.4 ÷ 6.",
+        explain: "2.4 ÷ 6 = 0.4 kg."
+      },
+      {
+        topic: "Ratios & rates",
+        difficulty: "Easy",
+        q: "A team has 3 cats and 5 dogs. What is the ratio of cats to dogs?",
+        a: "3:5",
+        hint: "Put cats first, then dogs.",
+        explain: "There are 3 cats for every 5 dogs, so the ratio is 3:5."
+      },
+      {
+        topic: "Ratios & rates",
+        difficulty: "Medium",
+        q: "A car travels 150 miles in 3 hours. What is its speed per hour?",
+        a: "50 miles per hour",
+        hint: "Divide the distance by the time.",
+        explain: "150 ÷ 3 = 50 miles per hour."
+      },
+      {
+        topic: "Ratios & rates",
+        difficulty: "Hard",
+        q: "A map scale is 1 cm = 8 km. How far is 6.5 cm?",
+        a: "52 km",
+        hint: "Multiply 6.5 by 8.",
+        explain: "6.5 × 8 = 52 km."
+      },
+      {
+        topic: "Percentages",
+        difficulty: "Easy",
+        q: "What is 50% of 36?",
+        a: "18",
+        hint: "50% means one-half.",
+        explain: "Half of 36 is 18."
+      },
+      {
+        topic: "Percentages",
+        difficulty: "Medium",
+        q: "Write 0.25 as a percentage.",
+        a: "25%",
+        hint: "Multiply the decimal by 100.",
+        explain: "0.25 × 100 = 25%."
+      },
+      {
+        topic: "Percentages",
+        difficulty: "Hard",
+        q: "A $40 game is discounted by 15%. What is the sale price?",
+        a: "$34",
+        hint: "Find 15% of $40, then subtract it.",
+        explain: "15% of $40 is $6. Then $40 − $6 = $34."
+      },
+      {
+        topic: "Expressions & equations",
+        difficulty: "Easy",
+        q: "Evaluate 4x when x = 3.",
+        a: "12",
+        hint: "Replace x with 3.",
+        explain: "4 × 3 = 12."
+      },
+      {
+        topic: "Expressions & equations",
+        difficulty: "Medium",
+        q: "Solve: x + 8 = 21.",
+        a: "13",
+        hint: "Subtract 8 from both sides.",
+        explain: "x = 21 − 8 = 13."
+      },
+      {
+        topic: "Expressions & equations",
+        difficulty: "Hard",
+        q: "Write an expression for: 5 less than twice a number n.",
+        a: "2n - 5",
+        hint: "Twice n is 2n. Then subtract 5.",
+        explain: "Twice the number is 2n, and 5 less gives 2n − 5."
+      },
+      {
+        topic: "Geometry & measurement",
+        difficulty: "Easy",
+        q: "Find the area of a rectangle 8 cm long and 3 cm wide.",
+        a: "24 cm²",
+        hint: "Area = length × width.",
+        explain: "8 × 3 = 24 cm²."
+      },
+      {
+        topic: "Geometry & measurement",
+        difficulty: "Medium",
+        q: "A triangle has angles 55° and 65°. What is the third angle?",
+        a: "60°",
+        hint: "Triangle angles add up to 180°.",
+        explain: "180° − 55° − 65° = 60°."
+      },
+      {
+        topic: "Geometry & measurement",
+        difficulty: "Hard",
+        q: "Find the volume of a box measuring 5 cm × 3 cm × 4 cm.",
+        a: "60 cm³",
+        hint: "Volume = length × width × height.",
+        explain: "5 × 3 × 4 = 60 cm³."
+      },
+      {
+        topic: "Statistics & probability",
+        difficulty: "Easy",
+        q: "Find the mean of 4, 6, and 8.",
+        a: "6",
+        hint: "Add the numbers, then divide by how many numbers there are.",
+        explain: "(4 + 6 + 8) ÷ 3 = 6."
+      },
+      {
+        topic: "Statistics & probability",
+        difficulty: "Medium",
+        q: "A bag has 3 red and 7 blue marbles. What is the probability of picking red?",
+        a: "3/10",
+        hint: "Divide the number of red marbles by the total number.",
+        explain: "There are 3 red marbles out of 10 total, so the probability is 3/10."
+      }
+    ];
+
+    let mode = "flashcard";
+    let filteredCards = [...cards];
+    let currentIndex = 0;
+    let score = 0;
+    let attempts = 0;
+
+    const topicSelect = document.getElementById("topic");
+    const difficultySelect = document.getElementById("difficulty");
+    const countSelect = document.getElementById("count");
+    const questionEl = document.getElementById("question");
+    const answerArea = document.getElementById("answerArea");
+    const cardTopic = document.getElementById("cardTopic");
+    const cardDifficulty = document.getElementById("cardDifficulty");
+    const progressEl = document.getElementById("progress");
+    const hintBtn = document.getElementById("hintBtn");
+    const revealBtn = document.getElementById("revealBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreEl = document.getElementById("score");
+    const attemptsEl = document.getElementById("attempts");
+
+    function shuffle(items) {
+      return [...items].sort(() => Math.random() - 0.5);
+    }
+
+    function prepareCards() {
+      const topic = topicSelect.value;
+      const difficulty = difficultySelect.value;
+
+      filteredCards = cards.filter(card =>
+        (topic === "All topics" || card.topic === topic) &&
+        card.difficulty === difficulty
+      );
+
+      if (filteredCards.length === 0) {
+        filteredCards = cards.filter(card =>
+          topic === "All topics" || card.topic === topic
+        );
+      }
+
+      filteredCards = shuffle(filteredCards);
+
+      const requestedCount = countSelect.value;
+      if (requestedCount !== "all") {
+        filteredCards = filteredCards.slice(0, Number(requestedCount));
+      }
+
+      currentIndex = 0;
+      score = 0;
+      attempts = 0;
+      updateStats();
+      renderCard();
+    }
+
+    function normalizeAnswer(value) {
+      return value
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/degrees?/g, "°")
+        .replace(/\bcubic\b/g, "³")
+        .replace(/square\s+cm/g, "cm²");
+    }
+
+    function renderCard() {
+      if (filteredCards.length === 0) {
+        questionEl.textContent = "No cards match these choices.";
+        answerArea.innerHTML = "";
+        progressEl.textContent = "";
+        hintBtn.disabled = true;
+        revealBtn.disabled = true;
+        checkBtn.hidden = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      hintBtn.disabled = false;
+      revealBtn.disabled = false;
+      nextBtn.disabled = false;
+
+      const card = filteredCards[currentIndex];
+      cardTopic.textContent = card.topic;
+      cardDifficulty.textContent = card.difficulty;
+      questionEl.textContent = card.q;
+      progressEl.textContent = `${currentIndex + 1} / ${filteredCards.length}`;
+
+      if (mode === "quiz") {
+        answerArea.innerHTML = `
+          <input
+            class="answer-input"
+            id="answerInput"
+            type="text"
+            placeholder="Type your answer"
+            aria-label="Your answer"
+          />
+          <div class="feedback" id="feedback"></div>
+        `;
+        revealBtn.hidden = true;
+        checkBtn.hidden = false;
+
+        const input = document.getElementById("answerInput");
+        input.addEventListener("keydown", event => {
+          if (event.key === "Enter") checkAnswer();
+        });
+      } else {
+        answerArea.innerHTML = "";
+        revealBtn.hidden = false;
+        checkBtn.hidden = true;
+      }
+    }
+
+    function revealAnswer() {
+      const card = filteredCards[currentIndex];
+      answerArea.innerHTML = `
+        <div class="answer-text">${card.a}</div>
+        <div class="explanation">${card.explain}</div>
+      `;
+    }
+
+    function checkAnswer() {
+      const card = filteredCards[currentIndex];
+      const input = document.getElementById("answerInput");
+      const feedback = document.getElementById("feedback");
+
+      if (!input.value.trim()) {
+        feedback.className = "feedback try";
+        feedback.textContent = "Enter an answer first.";
+        return;
+      }
+
+      attempts++;
+      const isCorrect =
+        normalizeAnswer(input.value) === normalizeAnswer(card.a);
+
+      if (isCorrect) {
+        score++;
+        feedback.className = "feedback good";
+        feedback.textContent = "Correct! " + card.explain;
+      } else {
+        feedback.className = "feedback try";
+        feedback.textContent = `Not quite. The answer is ${card.a}. ${card.explain}`;
+      }
+
+      updateStats();
+    }
+
+    function updateStats() {
+      scoreEl.textContent = score;
+      attemptsEl.textContent = attempts;
+    }
+
+    hintBtn.addEventListener("click", () => {
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[currentIndex];
+
+      if (mode === "quiz") {
+        const feedback = document.getElementById("feedback");
+        feedback.className = "feedback";
+        feedback.textContent = "Hint: " + card.hint;
+      } else {
+        answerArea.innerHTML = `
+          <div class="explanation"><strong>Hint:</strong> ${card.hint}</div>
+        `;
+      }
+    });
+
+    revealBtn.addEventListener("click", revealAnswer);
+    checkBtn.addEventListener("click", checkAnswer);
+
+    nextBtn.addEventListener("click", () => {
+      if (filteredCards.length === 0) return;
+      currentIndex = (currentIndex + 1) % filteredCards.length;
+      renderCard();
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(item =>
+          item.classList.remove("active")
+        );
+        button.classList.add("active");
+        mode = button.dataset.mode;
+        renderCard();
+      });
+    });
+
+    topicSelect.addEventListener("change", prepareCards);
+    difficultySelect.addEventListener("change", prepareCards);
+    countSelect.addEventListener("change", prepareCards);
+
+    const chatToggle = document.getElementById("chatToggle");
+    const chat = document.getElementById("chat");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const messages = document.getElementById("messages");
+
+    chatToggle.addEventListener("click", () => {
+      chat.classList.toggle("open");
+      const open = chat.classList.contains("open");
+      chatToggle.setAttribute("aria-expanded", open);
+      if (open) chatInput.focus();
+    });
+
+    function addMessage(text, sender) {
+      const element = document.createElement("div");
+      element.className = `message ${sender}`;
+      element.textContent = text;
+      messages.appendChild(element);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function chatbotReply(question) {
+      const text = question.toLowerCase();
+
+      if (text.includes("fraction")) {
+        return "For fractions, first find a common denominator before adding or subtracting. For multiplying fractions, multiply straight across.";
+      }
+
+      if (text.includes("decimal")) {
+        return "For addition or subtraction, line up decimal points. For multiplication, count the total decimal places.";
+      }
+
+      if (text.includes("ratio") || text.includes("rate")) {
+        return "A ratio compares quantities, such as 3:5. A rate compares quantities with different units, such as miles per hour.";
+      }
+
+      if (text.includes("percent") || text.includes("%")) {
+        return "Convert a percent to a decimal by dividing by 100. For example, 25% = 0.25.";
+      }
+
+      if (text.includes("area")) {
+        return "Area measures the space inside a shape. A rectangle's area is length × width.";
+      }
+
+      if (text.includes("triangle")) {
+        return "The angles in a triangle always add up to 180°.";
+      }
+
+      if (text.includes("mean") || text.includes("average")) {
+        return "To find the mean, add all values and divide by the number of values.";
+      }
+
+      if (text.includes("equation") || text.includes("solve")) {
+        return "Keep both sides of an equation balanced. Use inverse operations to isolate the variable.";
+      }
+
+      if (text.includes("probability")) {
+        return "Probability = favorable outcomes ÷ total possible outcomes.";
+      }
+
+      if (text.includes("hello") || text.includes("hi")) {
+        return "Hello! Which Grade 6 topic would you like help with?";
+      }
+
+      return "Try asking about fractions, decimals, ratios, percentages, equations, area, triangles, mean, or probability.";
+    }
+
+    chatForm.addEventListener("submit", event => {
+      event.preventEvent();
+      const question = chatInput.value.trim();
+      if (!question) return;
+
+      addMessage(question, "user");
+      chatInput.value = "";
+
+      setTimeout(() => {
+        addMessage(chatbotReply(question), "bot");
+      }, 300);
+    });
+
+    prepareCards();
+  </script>
+</body>
+</html>
